@@ -37,7 +37,7 @@ app.use(express.urlencoded({extended:true})); // application/x-www-form-urlencod
     cookie: {
         maxAge: 1000*60*60*24
     } 
- }));
+ }));fsdf
 
 // 라우터 미들웨이 등록
 app.use('/users', require('./routes/userRoutes'));
