@@ -56,8 +56,8 @@ router.route('/login')
     let dbConn = require('../db/dbConnect');
     // 사용자 확인
     try{
-        let sql = `select * from user where userid='${userid}'and passwd=password('${passwd}')`;
-        let [rows] = await dbConn.query(sql);
+        let sql = 'select * from user where userid=? and passwd=?';
+        let [rows] = await dbConn.query(sql, [userid, passwd]);
         if (rows.length == 0){
             console.error('로그인 오류');
             return res.render('login_res', {error: true, msg: '아이디 또는 비밀번호가 일치하지 않습니다.'});
