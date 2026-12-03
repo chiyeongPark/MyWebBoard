@@ -31,7 +31,7 @@ app.use(express.urlencoded({extended:true})); // application/x-www-form-urlencod
 // 세션 설정
  const session = require('express-session');
  app.use(session({
-    secret: crypto.randomByte(32).toString('hex'),
+    secret: crypto.randomBytes(32).toString('hex'),
     resave: false,
     saveUninitialized: true,
     cookie: {
