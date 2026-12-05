@@ -41,6 +41,7 @@ app.use(express.urlencoded({extended:true})); // application/x-www-form-urlencod
 
 // 라우터 미들웨이 등록
 app.use('/users', require('./routes/userRoutes'));
+app.use('/board', require('./routes/boardRoutes'));
 
 // 서버 실행
 app.listen(PORT, '0.0.0.0', () => {
