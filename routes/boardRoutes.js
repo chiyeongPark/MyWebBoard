@@ -42,7 +42,7 @@ router.route('/list{/*page}') //선택적 파라메타로 page 받기
         let sql = 'select count(*) as cnt from board';
         let [results] = await dbConn.query(sql);
         totalCount = results[0].cnt;
-        tatalPage = Math.ceil(totalCount/pageCount)
+        totalPage = Math.ceil(totalCount/pageCount)
         if( page < 0 ) page = 0;
         if( page >= totalPage ) page = totalPage-1;
         offset = page * pageCount;
