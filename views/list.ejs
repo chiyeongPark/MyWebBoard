@@ -10,6 +10,9 @@
 </style>
 <body>
     <h1>게시판</h1>
+    
+    <a href="/board/write">[글쓰기]</a>
+    
     <table>
         <tr>
             <th>글번호</th>
@@ -35,19 +38,23 @@
         let next = Number(page)+1;
         %>
     <table>
-      <tr>
+    <tr>
         <td width="33%">
             <% if( prev >= 0) { %>
-            <a href="/board/list/<%=prev %>">[이전]</a>
-            <%} %>
-        </td>
-        <td></td>
-        <td width="33%">
-            <% if(next < totalPage) { %>
-             <a href="/board/list/<%=next %>">[다음]</a>
+                <a href="/board/list/<%=prev %>">[이전]</a>
             <% } %>
         </td>
-      </tr>
-    </table>
+
+        <td width="33%" align="center">
+            <a href="/board/write">[글쓰기]</a>
+        </td>
+
+        <td width="33%" align="right">
+            <% if(next < totalPage) { %>
+                <a href="/board/list/<%=next %>">[다음]</a>
+            <% } %>
+        </td>
+    </tr>
+</table>
 </body>
 </html>
