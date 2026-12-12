@@ -5,7 +5,7 @@ const router = express.Router();
 // 라우팅 설정
 router.route('/write')
 .get((req,res) =>{
-    res.render('write');
+    res.render('write', { userid: req.session.userid });
 })
 .post(async(req,res) =>{
 //post data 가져오기
