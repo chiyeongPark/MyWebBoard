@@ -117,7 +117,7 @@ router.route('/list{/*page}') //선택적 파라메타로 page 받기
         return res.render('edit_res', { error: false});
     } catch(err) {
         console.error('업데이트 쿼리 실행 오류:', err);
-        return res.render('edit_res', { error: false});
+        return res.render('edit_res', { error: true});
     }
 
     });
