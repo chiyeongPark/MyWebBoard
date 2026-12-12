@@ -62,9 +62,33 @@ router.route('/list{/*page}') //선택적 파라메타로 page 받기
     }
     });
     //글 보기 페이지
-    router.route('/view/"idx')
+    router.route('/view/:idx')
     .get(async (req, res) =>{
         let idx = req.params.idx;
+        //db 연결
+        let dbConn = require('../db/dbConnect');
+
+        function nl2br(str){
+            if( typeof str !== 'string' ) return str;
+            return str.replace(/\n/g, '<br>');
+        }
+        
+        try{
+            let sql = `select * from board where idx = ${idx}`;
+            let [rows] = await dbConn.query(sql);
+            if(rows.length == 0) return res.status(400).send('글이 존재하지 않습니다.');
+            //줄바꿈 처리
+            rows[0].content = nl2br(rows[0].content);
+            return res.render('view', { row: rows[0] });
+        }catch(err) {
+            console.error(`${idx} 글 번호 조회 오류:`, err);
+            return res.status(400).send('글 조회 오류');
+        }
+    });
+    //글수정
+    router.route('/edit/:idx')
+    .get(async (req, res)=>{
+     let idx = req.params.idx;
         //db 연결
         let dbConn = require('../db/dbConnect');
         
@@ -72,11 +96,13 @@ router.route('/list{/*page}') //선택적 파라메타로 page 받기
             let sql = `select * from board where idx = ${idx}`;
             let [rows] = await dbConn.query(sql);
             if(rows.length == 0) return res.status(400).send('글이 존재하지 않습니다.');
-            return res.render('view', { row: rows[0] });
+            return res.render('edit', { row: rows[0] });
         }catch(err) {
             console.error(`${idx} 글 번호 조회 오류:`, err);
-            return res.status(400).send('글 조회 오류');
+            return res.status(400).send('글 수정 오류');
         }
-    });
+    })
+    .post(async (req, res)=>{
 
+    });
 module.exports = router;
