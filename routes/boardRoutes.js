@@ -103,16 +103,18 @@ router.route('/list{/*page}') //선택적 파라메타로 page 받기
         }
     })
     .post(async (req, res)=>{
+        let idx = req.params.idx;
+
         //글 번호 파라매터
-    const {userid, title, content} = req.body;
-    if (!userid || !title || !content){
+    const { title, content} = req.body;
+    if (!title || !content){
             return res.status(400).send('필수값이 입력되지 않았습니다.');
     }
     // mysql 연결 불러오기
     let dbConn = require('../db/dbConnect');
     // 글 수정
     try{
-        let sql = `upadte board set title= '${title}', content= '${content}'whete idx = ${idx}`;
+        let sql = `update board set title= '${title}', content= '${content}'where idx = ${idx}`;
         let [results] = await dbConn.query(sql);
         return res.render('edit_res', { error: false});
     } catch(err) {
