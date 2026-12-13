@@ -43,8 +43,12 @@ router.route('/write')
     }
 });
 //글 목록
-router.route('/list{/*page}') //선택적 파라메타로 page 받기
+router.route('/list{/*page}')
 .get(async (req,res)=>{
+
+    if (!req.session.userid) {
+        return res.redirect('/users/login');
+    }
      let page = req.params.page || 0; // 페이지 받기
      // 변수 설정
      let totalCount = 0; //전체 글의 수
@@ -77,30 +81,48 @@ router.route('/list{/*page}') //선택적 파라메타로 page 받기
         return res.status(400).send('게시판 목록 조회 오류');
     }
     });
-    //글 보기 페이지
-    router.route('/view/:idx')
-    .get(async (req, res) =>{
-        let idx = req.params.idx;
-        //db 연결
-        let dbConn = require('../db/dbConnect');
+   
+//글 보기 페이지
+router.route('/view/:idx')
+.get(async (req, res) =>{
 
-        function nl2br(str){
-            if( typeof str !== 'string' ) return str;
-            return str.replace(/\n/g, '<br>');
+    if (!req.session.userid) {
+        return res.redirect('/users/login');
+    }
+    let idx = req.params.idx;
+
+    //db 연결
+    let dbConn = require('../db/dbConnect');
+
+    function nl2br(str){
+        if( typeof str !== 'string' ) return str;
+        return str.replace(/\n/g, '<br>');
+    }
+    
+    try{
+        //조회수 증가
+        let updateSql = `update board set hit = hit + 1 where idx = ?`;
+        await dbConn.query(updateSql, [idx]);
+
+        //게시글 조회
+        let sql = `select * from board where idx = ?`;
+        let [rows] = await dbConn.query(sql, [idx]);
+
+        if(rows.length == 0) {
+            return res.status(400).send('글이 존재하지 않습니다.');
         }
-        
-        try{
-            let sql = `select * from board where idx = ${idx}`;
-            let [rows] = await dbConn.query(sql);
-            if(rows.length == 0) return res.status(400).send('글이 존재하지 않습니다.');
-            //줄바꿈 처리
-            rows[0].content = nl2br(rows[0].content);
-            return res.render('view', { row: rows[0] });
-        }catch(err) {
-            console.error(`${idx} 글 번호 조회 오류:`, err);
-            return res.status(400).send('글 조회 오류');
-        }
-    });
+
+        //줄바꿈 처리
+        rows[0].content = nl2br(rows[0].content);
+
+        return res.render('view', { row: rows[0] });
+
+    }catch(err) {
+        console.error(`${idx} 글 번호 조회 오류:`, err);
+        return res.status(400).send('글 조회 오류');
+    }
+});
+
     //글수정
     router.route('/edit/:idx')
     .get(async (req, res)=>{
