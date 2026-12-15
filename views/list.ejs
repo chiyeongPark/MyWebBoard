@@ -10,7 +10,13 @@
     table { width: 600px; }
 </style>
 <body>
-    <h1>게시판</h1>
+   <h1>게시판</h1>
+
+<form action="/users/logout" method="post"
+      onsubmit="return confirm('로그아웃하시겠습니까?');"
+      class="logout-form">
+    <button type="submit">로그아웃</button>
+</form>
     
     <form action="/board/list" method="get" class="sort-form">
     <select name="sort" onchange="this.form.submit()">

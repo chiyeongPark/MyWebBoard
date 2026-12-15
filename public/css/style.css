@@ -92,3 +92,17 @@ a:hover {
     text-align: center;
     font-size: 16px;
 }
+
+.logout-form {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+}
+
+.logout-form button {
+    background-color: #e8b9c9;
+}
+
+.logout-form button:hover {
+    background-color: #d99bb2;
+}
