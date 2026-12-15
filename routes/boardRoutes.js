@@ -72,15 +72,27 @@ router.route('/list{/*page}')
     }
     //페이지 글 목록 조회
     try{
-        let sql = `select idx, userid, reg_date, title, hit from board order by idx desc limit ${offset}, ${pageCount}`;
+        // 정렬 기준 가져오기
+let sort = req.query.sort || 'latest';
+
+let orderBy = 'idx desc';
+
+if (sort === 'hit') {
+    orderBy = 'hit desc';
+} else if (sort === 'oldest') {
+    orderBy = 'idx asc';
+}
+
+let sql = `select idx, userid, reg_date, title, hit from board order by ${orderBy} limit ${offset}, ${pageCount}`;
         let [rows] = await dbConn.query(sql);
-       return res.render('list', {
+    return res.render('list', {
     rows: rows,
     page: page,
     totalPage: totalPage,
-    success: req.query.success
-    });
-    catch(err) {
+    success: req.query.success,
+    sort: sort
+});
+    } catch(err) {
         console.error(`${page} 페이지 글 목록 조회 오류:`, err);
         return res.status(400).send('게시판 목록 조회 오류');
     }

@@ -10,9 +10,14 @@ router.route('/reg')
 .post(async(req,res) =>{
     //post data 가져오기
     const {userid, passwd, name, email} = req.body;
-    if (!userid || !passwd || !name || !email){
-            return res.status(400).send('필수값이 입력되지 않았습니다.');
-    }
+   if (!userid || !passwd || !name || !email) {
+    return res.send('필수값이 입력되지 않았습니다.');
+}
+
+// 비밀번호 8자 이상 확인
+if (passwd.length < 8) {
+    return res.send('비밀번호는 8자 이상 입력해야 합니다.');
+}
     // mysql 연결 불러오기
     let dbConn = require('../db/dbConnect');
     // 사용자 존재 여부 조회

@@ -11,7 +11,15 @@
 <body>
     <h1>게시판</h1>
     
-    <table>
+    <form action="/board/list" method="get">
+    <select name="sort" onchange="this.form.submit()">
+        <option value="latest" <%= sort === 'latest' ? 'selected' : '' %>>최신순</option>
+        <option value="hit" <%= sort === 'hit' ? 'selected' : '' %>>조회수순</option>
+        <option value="oldest" <%= sort === 'oldest' ? 'selected' : '' %>>오래된순</option>
+    </select>
+</form>
+
+<table>
         <tr>
             <th>글번호</th>
             <th>작성자</th>
