@@ -25,7 +25,10 @@
         <tr>
             <td><%=row.idx %></td>
             <td><%=row.userid%></td>
-            <td><a href ="/board/view/<%=row.idx %>"><%=row.title %></a></td>
+            <td><a href="/board/view/<%=row.idx %>?page=<%=page %>"><%=row.title %></a>
+                <% if (new Date() - new Date(row.reg_date) < 24 * 60 * 60 * 1000) { %>
+                <span style="color:red; font-size:11px; font-weight:bold;">NEW</span><% } %>
+            </td>
             <td><%=row.reg_date%></td>
             <td><%=row.hit%></td>
         </tr>
@@ -36,7 +39,7 @@
         let next = Number(page)+1;
         %>
     <table>
-    <tr>
+        <tr>
         <td width="33%">
             <% if( prev >= 0) { %>
                 <a href="/board/list/<%=prev %>">[이전]</a>
@@ -53,6 +56,27 @@
             <% } %>
         </td>
     </tr>
-</table>    
+
+    <!-- 현재 페이지 / 전체 페이지 표시 -->
+    <tr>
+        <td colspan="3" align="center">
+            <%= totalPage > 0 ? Number(page) + 1 : 0 %> / <%= totalPage %> 페이지
+        </td>
+    </tr>
+
+</table>
+<% if (success === 'write') { %>
+    <script>
+        alert('글 작성이 완료되었습니다!');
+    </script>
+<% } else if (success === 'edit') { %>
+    <script>
+        alert('글 수정이 완료되었습니다!');
+    </script>
+<% } else if (success === 'delete') { %>
+    <script>
+        alert('글 삭제가 완료되었습니다!');
+    </script>
+<% } %>
 </body>
 </html>
