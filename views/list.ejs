@@ -18,14 +18,21 @@
     <button type="submit">로그아웃</button>
 </form>
     
-    <form action="/board/list" method="get" class="sort-form">
+   <form action="/board/list" method="get" class="sort-form">
+
+    <input type="text" name="q"
+           placeholder="제목 검색"
+           value="<%= q %>">
+
+    <button type="submit">검색</button>
+
     <select name="sort" onchange="this.form.submit()">
         <option value="latest" <%= sort === 'latest' ? 'selected' : '' %>>최신순</option>
         <option value="hit" <%= sort === 'hit' ? 'selected' : '' %>>조회수순</option>
         <option value="oldest" <%= sort === 'oldest' ? 'selected' : '' %>>오래된순</option>
     </select>
-</form>
 
+</form>
 <table>
         <tr>
             <th>글번호</th>
@@ -34,6 +41,11 @@
             <th>작성일</th>
             <th>조 회</th>
         </tr>
+        <% if (rows.length === 0) { %>
+    <tr>
+        <td colspan="5">검색 결과가 없습니다.</td>
+    </tr>
+<% } %>
         <% for(let i = 0 ; i < rows.length ; i++) {
             let row = rows[i];
             %>
@@ -57,7 +69,7 @@
         <tr>
         <td width="33%">
             <% if( prev >= 0) { %>
-                <a href="/board/list/<%=prev %>">[이전]</a>
+               <a href="/board/list/<%=prev %>?q=<%= encodeURIComponent(q) %>&sort=<%= sort %>">[이전]</a>
             <% } %>
         </td>
 
@@ -67,7 +79,7 @@
 
         <td width="33%" align="right">
             <% if(next < totalPage) { %>
-                <a href="/board/list/<%=next %>">[다음]</a>
+              <a href="/board/list/<%=next %>?q=<%= encodeURIComponent(q) %>&sort=<%= sort %>">[다음]</a>
             <% } %>
         </td>
     </tr>

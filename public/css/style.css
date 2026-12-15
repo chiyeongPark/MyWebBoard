@@ -106,3 +106,19 @@ a:hover {
 .logout-form button:hover {
     background-color: #d99bb2;
 }
+
+.sort-form {
+    width: 600px;
+    margin: 20px auto;
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.sort-form input {
+    width: 200px;
+}
+
+.sort-form button {
+    background-color: #b9a7df;
+}

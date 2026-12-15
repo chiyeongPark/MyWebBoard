@@ -49,32 +49,36 @@ router.route('/list{/*page}')
     if (!req.session.userid) {
         return res.redirect('/users/login');
     }
-     let page = req.params.page || 0; // 페이지 받기
-     // 변수 설정
-     let totalCount = 0; //전체 글의 수
-     let pageCount = 5; //페이지 당 글의 수
-     let totalPage = 0; // 전체 페이지 수
-     let offset = 0;   //페이지의 시작 글 위치
+    let page = Number(req.params.page || 0); // 페이지 받기
+let q = req.query.q || ''; // 검색어 가져오기
+let sort = req.query.sort || 'latest'; // 정렬 기준 가져오기
+
+// 변수 설정
+let totalCount = 0;
+let pageCount = 5;
+let totalPage = 0;
+let offset = 0;
     // db 연결
     let dbConn = require('../db/dbConnect');
     try{
-        //전체 글의 수 조회
-        let sql = 'select count(*) as cnt from board';
-        let [results] = await dbConn.query(sql);
-        totalCount = results[0].cnt;
-        totalPage = Math.ceil(totalCount/pageCount)
-        if( page < 0 ) page = 0;
-        if( page >= totalPage ) page = totalPage-1;
-        offset = page * pageCount;
+      // 전체 글의 수 조회
+let sql = 'select count(*) as cnt from board where title like ?';
+let [results] = await dbConn.query(sql, [`%${q}%`]);
+
+totalCount = results[0].cnt;
+totalPage = Math.ceil(totalCount / pageCount);
+
+if (page < 0) page = 0;
+if (page >= totalPage && totalPage > 0) page = totalPage - 1;
+
+offset = page * pageCount;
     } catch(err) {
         console.error('전체 글 수 조회 오류:', err);
         return res.status(400).send('전체 글 수 조회 오류');
     }
     //페이지 글 목록 조회
     try{
-        // 정렬 기준 가져오기
-let sort = req.query.sort || 'latest';
-
+// 정렬 기준 설정
 let orderBy = 'idx desc';
 
 if (sort === 'hit') {
@@ -83,14 +87,21 @@ if (sort === 'hit') {
     orderBy = 'idx asc';
 }
 
-let sql = `select idx, userid, reg_date, title, hit from board order by ${orderBy} limit ${offset}, ${pageCount}`;
-        let [rows] = await dbConn.query(sql);
-    return res.render('list', {
+// 검색 결과 조회
+let sql = `select idx, userid, reg_date, title, hit
+           from board
+           where title like ?
+           order by ${orderBy}
+           limit ${offset}, ${pageCount}`;
+
+let [rows] = await dbConn.query(sql, [`%${q}%`]);
+  return res.render('list', {
     rows: rows,
     page: page,
     totalPage: totalPage,
     success: req.query.success,
-    sort: sort
+    sort: sort,
+    q: q
 });
     } catch(err) {
         console.error(`${page} 페이지 글 목록 조회 오류:`, err);
