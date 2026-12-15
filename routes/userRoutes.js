@@ -16,8 +16,26 @@ router.route('/reg')
 
 // 비밀번호 8자 이상 확인
 if (passwd.length < 8) {
-    return res.send('비밀번호는 8자 이상 입력해야 합니다.');
+    return res.send(`
+        <script>
+            alert('비밀번호는 8자 이상 입력해야 합니다.');
+            history.back();
+        </script>
+    `);
 }
+
+// 이메일 형식 확인
+const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+if (!emailRegex.test(email)) {
+    return res.send(`
+        <script>
+            alert('올바른 이메일 형식으로 입력해주세요.');
+            history.back();
+        </script>
+    `);
+}
+
     // mysql 연결 불러오기
     let dbConn = require('../db/dbConnect');
     // 사용자 존재 여부 조회
