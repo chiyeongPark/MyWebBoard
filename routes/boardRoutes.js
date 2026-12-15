@@ -181,14 +181,14 @@ router.route('/view/:idx')
             }
 
             // 작성자 확인
-           if (rows[0].userid !== req.session.userid) {
-    return res.status(403).send(`
-        <script>
+          if (rows[0].userid !== req.session.userid) {
+         return res.status(403).send(`
+            <script>
             alert('수정 권한이 없습니다.');
-            location.href = '/board/list';
-        </script>
-    `);
-}
+            location.href = '/board/view/${idx}';
+            </script>
+          `);
+            }
 
             return res.render('edit', { row: rows[0] });
 
@@ -222,13 +222,13 @@ router.route('/view/:idx')
                 return res.status(400).send('글이 존재하지 않습니다.');
             }
             if (rows[0].userid !== req.session.userid) {
-            return res.status(403).send(`
-            <script>
+             return res.status(403).send(`
+        <script>
             alert('수정 권한이 없습니다.');
-           history.back();
-            </script>
-            `);
-            }
+            location.href = '/board/view/${idx}';
+        </script>
+    `);
+}
 
             // 글 수정
             let sql = `update board set title = ?, content = ? where idx = ?`;
