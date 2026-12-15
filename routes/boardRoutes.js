@@ -181,9 +181,14 @@ router.route('/view/:idx')
             }
 
             // 작성자 확인
-            if (rows[0].userid !== req.session.userid) {
-                return res.status(403).send('수정 권한이 없습니다.');
-            }
+           if (rows[0].userid !== req.session.userid) {
+    return res.status(403).send(`
+        <script>
+            alert('수정 권한이 없습니다.');
+            location.href = '/board/list';
+        </script>
+    `);
+}
 
             return res.render('edit', { row: rows[0] });
 
@@ -216,9 +221,13 @@ router.route('/view/:idx')
             if (rows.length == 0) {
                 return res.status(400).send('글이 존재하지 않습니다.');
             }
-
             if (rows[0].userid !== req.session.userid) {
-                return res.status(403).send('수정 권한이 없습니다.');
+            return res.status(403).send(`
+            <script>
+            alert('수정 권한이 없습니다.');
+           history.back();
+            </script>
+            `);
             }
 
             // 글 수정
@@ -256,10 +265,14 @@ router.route('/view/:idx')
             }
 
             // 작성자 확인
-            if (rows[0].userid !== req.session.userid) {
-                return res.status(403).send('삭제 권한이 없습니다.');
+           if (rows[0].userid !== req.session.userid) {
+             return res.status(403).send(`
+            <script>
+            alert('삭제 권한이 없습니다.');
+           history.back();
+            </script>
+            `);
             }
-
             return res.render('del');
 
         } catch(err) {
@@ -287,7 +300,12 @@ router.route('/view/:idx')
             }
 
             if (rows[0].userid !== req.session.userid) {
-                return res.status(403).send('삭제 권한이 없습니다.');
+            return res.status(403).send(`
+            <script>
+            alert('삭제 권한이 없습니다.');
+            location.href = '/board/list';
+            </script>
+            `);
             }
 
             // 글 삭제
